@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>NovaPayout - Observatory</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script src='//libtl.com/sdk.js' data-zone='10409684' data-sdk='show_10409684'></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#0B0914",          // Deep Space Indigo
+                        "on-surface": "#F8FAFC",       
+                        "surface-container-lowest": "#110D1F", 
+                        "surface-container-low": "#1A1531",
+                        "surface-container": "#2D244D", 
+                        "on-surface-variant": "#A7A0C8", 
+                        "primary": "#F43F5E",          // Nova Flare (Rose)
+                        "primary-container": "#BE123C",
+                        "on-primary": "#FFFFFF",       
+                        "secondary": "#8B5CF6",        // Cosmic Violet
+                    },
+                    fontFamily: {
+                        "headline": ["Outfit", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #0B0914; 
+            -webkit-tap-highlight-color: transparent; 
+            background-image: radial-gradient(circle at 50% -20%, #2D244D 0%, transparent 60%);
+        }
+        
+        h1, h2, h3, .font-headline { 
+            font-family: 'Outfit', sans-serif; 
+        }
+        
+        .material-symbols-outlined { 
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+        }
+        
+        .progress-ring-circle { 
+            transition: stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            transform: rotate(-90deg); 
+            transform-origin: 50% 50%; 
+        }
+        
+        .nova-glow { 
+            box-shadow: 0 4px 30px rgba(244, 63, 94, 0.4); 
+        }
+
+        .pulse-slow {
+            animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.05); }
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+
+    <header class="fixed top-0 w-full z-50 bg-[#0B0914]/80 backdrop-blur-xl flex items-center justify-between px-5 h-16 border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container border border-primary/40 p-0.5">
+                <img alt="Voyager" class="w-full h-full object-cover rounded-full" src="https://ui-avatars.com/api/?name=Voyager&background=F43F5E&color=FFF"/>
+            </div>
+            <div class="flex flex-col">
+                <span class="font-headline text-sm font-bold tracking-widest text-on-surface uppercase">Voyager</span>
+                <span class="text-[10px] text-primary font-medium tracking-widest uppercase">@username</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 bg-gradient-to-r from-primary/20 to-secondary/20 px-4 py-1.5 rounded-full border border-primary/30 shadow-[0_0_15px_rgba(244,63,94,0.15)]">
+            <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">flare</span>
+            <span class="text-white font-bold text-sm font-headline tracking-wide">0.0</span>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-24 px-5">
+        
+        <section class="flex flex-col items-center justify-center space-y-8 mt-4">
+            <div class="relative flex items-center justify-center">
+                <div class="absolute w-56 h-56 rounded-full bg-primary/20 blur-[50px] pulse-slow"></div>
+                
+                <svg class="w-64 h-64 drop-shadow-[0_0_20px_rgba(244,63,94,0.25)]">
+                    <circle class="text-surface-container" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="3"></circle>
+                    <circle class="text-primary progress-ring-circle" cx="128" cy="128" fill="transparent" r="110" stroke="url(#nova-gradient)" stroke-dasharray="691.15" stroke-dashoffset="691.15" stroke-linecap="round" stroke-width="8"></circle>
+                    <defs>
+                        <linearGradient id="nova-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F43F5E" />
+                            <stop offset="100%" stop-color="#8B5CF6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                
+                <div class="absolute flex flex-col items-center text-center">
+                    <span class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] uppercase mb-1 font-headline">Energy Core</span>
+                    <div class="flex items-baseline gap-1 font-headline">
+                        <span class="text-6xl font-black text-white tracking-tighter drop-shadow-md">0</span>
+                        <span class="text-xl text-on-surface-variant font-medium">/60</span>
+                    </div>
+                    <div class="mt-3 text-[10px] font-bold text-white uppercase tracking-widest bg-white/10 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
+                        0% Charged
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full max-w-sm">
+                <button class="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 px-6 rounded-2xl font-headline font-bold text-xl nova-glow flex items-center justify-center gap-3 active:scale-95 transition-all tracking-wide shadow-lg">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    Harvest Shards
+                </button>
+                <p class="text-center text-on-surface-variant text-[11px] mt-4 font-medium tracking-widest uppercase">
+                    Aligning with celestial grid...
+                </p>
+            </div>
+        </section>
+
+        <section class="mt-10 grid grid-cols-2 gap-4">
+            <div class="bg-surface-container-low p-5 rounded-3xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute -left-4 -top-4 w-20 h-20 bg-secondary/10 rounded-full blur-2xl transition-all group-hover:bg-secondary/20"></div>
+                <div class="flex justify-between items-start mb-2 relative z-10">
+                    <span class="material-symbols-outlined text-secondary">motion_photos_on</span>
+                </div>
+                <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1 relative z-10 font-headline">Active Orbit</p>
+                <p class="text-2xl font-headline font-bold text-white relative z-10">1 <span class="text-xs text-secondary font-medium tracking-widest uppercase">Day</span></p>
+            </div>
+            
+            <div class="bg-surface-container-low p-5 rounded-3xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-primary/10 rounded-full blur-2xl transition-all group-hover:bg-primary/20"></div>
+                <div class="flex justify-between items-start mb-2 relative z-10">
+                    <span class="material-symbols-outlined text-primary">brightness_7</span>
+                </div>
+                <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1 relative z-10 font-headline">Voyager Tier</p>
+                <p class="text-2xl font-headline font-bold text-white relative z-10">Nova <span class="text-xs text-primary font-medium tracking-widest uppercase">Top 5%</span></p>
+            </div>
+        </section>
+    </main>
+
+    <div class="fixed bottom-0 w-full z-50">
+        <nav class="bg-surface-container-lowest/90 backdrop-blur-2xl border-t border-white/5 flex justify-around items-center px-2 py-3 pb-safe">
+            <a class="flex flex-col items-center p-2 text-primary transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">travel_explore</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Hub</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="np_tasks.html">
+                <span class="material-symbols-outlined">bubble_chart</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Links</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="np_withdraw.html">
+                <span class="material-symbols-outlined">sensor_door</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Gateway</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="np_profile.html">
+                <span class="material-symbols-outlined">face</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Voyager</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // --- MONETAG IN-APP INTERSTITIAL INITIALIZATION ---
+            if (typeof show_10409684 !== 'undefined') {
+                show_10409684({ 
+                    type: 'inApp', 
+                    inAppSettings: { 
+                        frequency: 2, 
+                        capping: 0.1, 
+                        interval: 30, 
+                        timeout: 5, 
+                        everyPage: false 
+                    } 
+                }).catch(e => console.log("Monetag Initialization Error: ", e));
+            }
+
+            // === CLOUDFLARE BACKEND ===
+            const API_URL = "https://novapayout-backend.cyberx-authority.workers.dev";
+            
+            const tg = window.Telegram?.WebApp;
+            if (tg) {
+                tg.expand();
+            }
+            
+            const tgUser = tg?.initDataUnsafe?.user;
+            const tgId = tgUser ? String(tgUser.id) : "test_user_np001"; 
+
+            // --- Configuration & Local Variables ---
+            const MAX_ADS = 60;
+            const RESET_INTERVAL_MS = 6 * 60 * 60 * 1000; 
+            
+            let points = 0; 
+            let adCount = parseInt(localStorage.getItem('np_adCount')) || 0;
+            let firstAdTime = parseInt(localStorage.getItem('np_firstAdTime')) || null;
+            let btnPresses = parseInt(localStorage.getItem('np_btnPresses')) || 0;
+            let specialTarget = parseInt(localStorage.getItem('np_specialTarget')) || 10;
+            
+            let isSpecialMode = btnPresses >= specialTarget;
+
+            // --- Dynamic UI Selectors ---
+            const ui = {
+                userName: document.querySelector('header .flex-col span:first-child'),
+                userHandle: document.querySelector('header .flex-col span:last-child'),
+                pointsDisplay: document.querySelector('header .bg-gradient-to-r span:last-child'),
+                progCurrent: document.querySelector('.text-6xl'),
+                progPercent: document.querySelector('.text-white.uppercase.bg-white\\/10'),
+                progRing: document.querySelector('.progress-ring-circle'),
+                actionBtn: document.querySelector('button.bg-gradient-to-r'),
+                statusText: document.querySelector('p.text-center')
+            };
+
+            // === INITIALIZE APP ===
+            function loadUserData() {
+                if (tgUser) {
+                    ui.userName.innerText = `${tgUser.first_name} ${tgUser.last_name || ''}`.trim();
+                    ui.userHandle.innerText = `@${tgUser.username || tgUser.id}`;
+                    
+                    const avatarImg = document.querySelector('header img');
+                    if (avatarImg && tgUser.photo_url) {
+                        avatarImg.src = tgUser.photo_url;
+                    }
+                }
+
+                fetch(`${API_URL}/api/init`, {
+                    method: "POST", 
+                    body: JSON.stringify({ telegram_id: tgId }), 
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.user) { 
+                        points = data.user.balance; 
+                        updateUI(); 
+                    }
+                })
+                .catch(() => {
+                    // Fallback to local storage if API fails
+                    points = parseFloat(localStorage.getItem('np_points')) || 0; 
+                    updateUI();
+                });
+            }
+
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-surface-container-low border border-primary/40 text-white px-6 py-3 rounded-full text-sm font-headline font-bold shadow-2xl z-[150] transition-opacity opacity-0 uppercase tracking-widest backdrop-blur-md';
+                toast.innerText = message;
+                document.body.appendChild(toast);
+                
+                requestAnimationFrame(() => toast.classList.remove('opacity-0'));
+                
+                setTimeout(() => { 
+                    toast.classList.add('opacity-0'); 
+                    setTimeout(() => toast.remove(), 300); 
+                }, 2000);
+            }
+
+            function checkResetCycle() {
+                if (firstAdTime && (Date.now() - firstAdTime) > RESET_INTERVAL_MS) {
+                    adCount = 0; 
+                    firstAdTime = null; 
+                    localStorage.setItem('np_adCount', 0); 
+                    localStorage.removeItem('np_firstAdTime');
+                }
+            }
+
+            function updateUI() {
+                checkResetCycle();
+                isSpecialMode = btnPresses >= specialTarget;
+                
+                ui.pointsDisplay.innerText = Number.isInteger(points) ? points : points.toFixed(1);
+                ui.progCurrent.innerText = adCount;
+                
+                let percent = Math.min((adCount / MAX_ADS) * 100, 100);
+                ui.progPercent.innerText = `${percent.toFixed(0)}% Charged`;
+                
+                const circumference = 691.15;
+                ui.progRing.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+
+                if (adCount >= MAX_ADS) {
+                    ui.actionBtn.classList.add('opacity-50', 'pointer-events-none');
+                    ui.actionBtn.innerHTML = `<span class="material-symbols-outlined">block</span> Core Depleted`;
+                    ui.statusText.innerText = `Recharging energy reserves...`;
+                } else {
+                    ui.actionBtn.classList.remove('opacity-50', 'pointer-events-none');
+                    
+                    if (isSpecialMode) {
+                        ui.actionBtn.innerHTML = `<span class="material-symbols-outlined">local_fire_department</span> Supernova Ignition`;
+                        ui.actionBtn.className = "w-full bg-gradient-to-r from-orange-500 to-primary text-white py-4 px-6 rounded-2xl font-headline font-bold text-xl nova-glow flex items-center justify-center gap-3 active:scale-95 transition-all tracking-wide shadow-lg";
+                        ui.statusText.innerText = `High-yield anomaly detected!`;
+                    } else {
+                        ui.actionBtn.innerHTML = `<span class="material-symbols-outlined">auto_awesome</span> Harvest Shards`;
+                        ui.actionBtn.className = "w-full bg-gradient-to-r from-primary to-secondary text-white py-4 px-6 rounded-2xl font-headline font-bold text-xl nova-glow flex items-center justify-center gap-3 active:scale-95 transition-all tracking-wide shadow-lg";
+                        ui.statusText.innerText = `${specialTarget - btnPresses} harvests until Supernova`;
+                    }
+                }
+            }
+
+            // --- Action Button Click Event ---
+            ui.actionBtn.addEventListener('click', () => {
+                if (adCount >= MAX_ADS) return;
+                
+                const origHtml = ui.actionBtn.innerHTML;
+                const origClass = ui.actionBtn.className;
+                
+                ui.actionBtn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Channeling...`;
+                ui.actionBtn.classList.add('opacity-80', 'pointer-events-none');
+
+                if (typeof show_10409684 !== 'undefined') {
+                    const adCall = isSpecialMode ? show_10409684('pop') : show_10409684();
+                    
+                    adCall.then(() => { 
+                        finishTask(true); 
+                        resetButton(origHtml, origClass); 
+                    }).catch(e => { 
+                        showToast("Channeling Failed."); 
+                        resetButton(origHtml, origClass); 
+                    });
+                } else {
+                    showToast("Network Offline."); 
+                    resetButton(origHtml, origClass);
+                }
+
+                function resetButton(html, cls) { 
+                    ui.actionBtn.innerHTML = html; 
+                    ui.actionBtn.className = cls; 
+                    updateUI(); 
+                }
+            });
+
+            // --- Save Earnings ---
+            function finishTask(success) {
+                if (success) {
+                    let reward = isSpecialMode ? (Math.random() < 0.5 ? 2.5 : 3.0) : (Math.random() < 0.5 ? 1.0 : 1.5);
+                    
+                    fetch(`${API_URL}/api/action`, {
+                        method: "POST", 
+                        body: JSON.stringify({ 
+                            telegram_id: tgId, 
+                            action: "earn", 
+                            amount: reward, 
+                            title: isSpecialMode ? "Supernova Ignited" : "Nova Shards Harvested" 
+                        }), 
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.user) { 
+                            points = data.user.balance; 
+                            localStorage.setItem('np_points', points); 
+                            updateUI(); 
+                        }
+                    })
+                    .catch(() => { 
+                        // Fallback local save
+                        points += reward; 
+                        localStorage.setItem('np_points', points); 
+                        updateUI(); 
+                    });
+
+                    if (isSpecialMode) { 
+                        btnPresses = 0; 
+                        specialTarget = Math.floor(Math.random() * (11 - 8 + 1)) + 8; 
+                        localStorage.setItem('np_specialTarget', specialTarget); 
+                    } else { 
+                        btnPresses++; 
+                    }
+
+                    adCount++;
+                    if (!firstAdTime) {
+                        firstAdTime = Date.now();
+                    }
+                    
+                    localStorage.setItem('np_adCount', adCount);
+                    localStorage.setItem('np_firstAdTime', firstAdTime);
+                    localStorage.setItem('np_btnPresses', btnPresses);
+                    
+                    showToast(`+${reward} Shards Collected`);
+                    updateUI();
+                }
+            }
+            
+            // Boot sequence
+            loadUserData(); 
+        });
+    </script>
+</body>
+</html>

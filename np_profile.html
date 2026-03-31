@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>NovaPayout - Voyager Profile</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script src='//libtl.com/sdk.js' data-zone='10409684' data-sdk='show_10409684'></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#0B0914",          // Deep Space Indigo
+                        "on-surface": "#F8FAFC",       
+                        "surface-container-lowest": "#110D1F", 
+                        "surface-container-low": "#1A1531",
+                        "surface-container": "#2D244D", 
+                        "on-surface-variant": "#A7A0C8", 
+                        "primary": "#F43F5E",          // Nova Flare (Rose)
+                        "primary-container": "#BE123C",
+                        "on-primary": "#FFFFFF",       
+                        "secondary": "#8B5CF6",        // Cosmic Violet
+                    },
+                    fontFamily: {
+                        "headline": ["Outfit", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #0B0914; 
+            -webkit-tap-highlight-color: transparent; 
+            background-image: radial-gradient(circle at 50% -20%, #2D244D 0%, transparent 60%);
+            min-height: max(884px, 100dvh); 
+        }
+        
+        h1, h2, h3, .font-headline { 
+            font-family: 'Outfit', sans-serif; 
+        }
+        
+        .material-symbols-outlined { 
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+        }
+        
+        .nova-glow { 
+            box-shadow: 0 4px 30px rgba(244, 63, 94, 0.3); 
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+
+    <header class="fixed top-0 w-full z-50 bg-[#0B0914]/80 backdrop-blur-xl flex items-center justify-center px-5 h-16 border-b border-white/5 shadow-sm">
+        <span class="font-headline text-lg font-bold tracking-widest text-on-surface uppercase">Voyager Profile</span>
+    </header>
+
+    <main class="pt-24 px-5 max-w-md mx-auto w-full space-y-8">
+        
+        <section class="flex flex-col items-center text-center relative">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-full blur-[40px] pointer-events-none"></div>
+            
+            <div class="w-24 h-24 rounded-full bg-surface-container border-2 border-primary/50 p-1 mb-4 shadow-[0_0_30px_rgba(244,63,94,0.3)] relative z-10" id="main-avatar">
+                <div class="w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center font-headline text-4xl font-black text-white">
+                    V
+                </div>
+                <div class="absolute -bottom-1 -right-1 bg-surface rounded-full p-1.5 border border-white/10">
+                    <div class="bg-gradient-to-r from-primary to-secondary text-white w-7 h-7 rounded-full flex items-center justify-center shadow-lg">
+                        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative z-10">
+                <h2 class="font-headline text-2xl font-bold text-white tracking-wide uppercase" id="profile-name">
+                    Deep Space Voyager
+                </h2>
+                <p class="text-sm text-on-surface-variant font-medium tracking-widest uppercase mt-1" id="profile-handle">
+                    @id
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-r from-primary to-secondary rounded-3xl p-6 relative overflow-hidden shadow-[0_10px_40px_rgba(139,92,246,0.3)]">
+            <div class="absolute right-0 top-0 w-48 h-48 bg-white/20 rounded-full blur-3xl mix-blend-screen"></div>
+            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl mix-blend-screen"></div>
+            
+            <div class="relative z-10 text-center">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-on-primary opacity-90 mb-2">
+                    Lifetime Shards Harvested
+                </p>
+                <h3 class="text-5xl font-headline font-black text-white tracking-tighter drop-shadow-md" id="lifetime-points">
+                    0.0
+                </h3>
+            </div>
+            
+            <div class="relative z-10 mt-6 flex justify-center">
+                <div class="bg-white/10 backdrop-blur-md inline-flex items-center px-4 py-1.5 rounded-full border border-white/20">
+                    <span class="text-[10px] text-white font-bold uppercase tracking-widest flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[14px]">verified_user</span> Mainframe Synced
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="flex items-center justify-between mb-4 pl-2 border-l-4 border-secondary">
+                <h3 class="font-headline font-bold text-lg text-white uppercase tracking-widest flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">history</span> Harvest Logs
+                </h3>
+            </div>
+            
+            <div id="transaction-list" class="space-y-3">
+                <div class="bg-surface-container-low p-5 rounded-3xl text-center text-sm text-on-surface-variant animate-pulse border border-white/5">
+                    Querying star maps...
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <div class="fixed bottom-0 w-full z-50">
+        <nav class="bg-surface-container-lowest/90 backdrop-blur-2xl border-t border-white/5 flex justify-around items-center px-2 py-3 pb-safe">
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="index.html">
+                <span class="material-symbols-outlined">travel_explore</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Hub</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="np_tasks.html">
+                <span class="material-symbols-outlined">bubble_chart</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Links</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-white transition-all" href="np_withdraw.html">
+                <span class="material-symbols-outlined">sensor_door</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Gateway</span>
+            </a>
+            <a class="flex flex-col items-center p-2 text-primary transition-all" href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">face</span>
+                <span class="text-[9px] font-bold mt-1 uppercase tracking-widest font-headline">Voyager</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // === CLOUDFLARE CONFIG ===
+            const API_URL = "https://novapayout-backend.cyberx-authority.workers.dev";
+            
+            const tg = window.Telegram?.WebApp;
+            if (tg) {
+                tg.expand();
+            }
+            
+            const user = tg?.initDataUnsafe?.user;
+            const tgId = user ? String(user.id) : "test_user_np001"; 
+
+            // --- Set Initial UI Data ---
+            if (user) {
+                const firstName = user.first_name || "Voyager";
+                const lastName = user.last_name || "";
+                const fullName = `${firstName} ${lastName}`.trim();
+                const initial = firstName.charAt(0).toUpperCase();
+
+                document.getElementById('profile-name').innerText = fullName;
+                document.getElementById('profile-handle').innerText = `@${user.username || user.id}`;
+                
+                if (user.photo_url) {
+                    document.getElementById('main-avatar').innerHTML = `
+                        <img src="${user.photo_url}" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute -bottom-1 -right-1 bg-surface rounded-full p-1.5 border border-white/10">
+                            <div class="bg-gradient-to-r from-primary to-secondary text-white w-7 h-7 rounded-full flex items-center justify-center shadow-lg">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('main-avatar').innerHTML = `
+                        <div class="w-full h-full rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center font-headline text-4xl font-black text-white">
+                            ${initial}
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 bg-surface rounded-full p-1.5 border border-white/10">
+                            <div class="bg-gradient-to-r from-primary to-secondary text-white w-7 h-7 rounded-full flex items-center justify-center shadow-lg">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // --- Fetch API Data ---
+            fetch(`${API_URL}/api/init`, { 
+                method: "POST", 
+                body: JSON.stringify({ telegram_id: tgId }), 
+                headers: { 'Content-Type': 'application/json' } 
+            })
+            .then(res => res.json())
+            .then(data => {
+                
+                // Set Lifetime Yield
+                if (data.user) {
+                    const lifetimePoints = data.user.lifetime_earned || 0;
+                    document.getElementById('lifetime-points').innerText = Number.isInteger(lifetimePoints) ? lifetimePoints : lifetimePoints.toFixed(1);
+                }
+                
+                const list = document.getElementById('transaction-list');
+                list.innerHTML = ''; 
+                
+                // Populate Ledger History
+                if (data.transactions && data.transactions.length > 0) {
+                    data.transactions.forEach(tx => {
+                        const isEarning = tx.amount > 0;
+                        const color = isEarning ? 'text-white' : 'text-on-surface-variant';
+                        const sign = isEarning ? '+' : '';
+                        const gradientText = isEarning ? 'text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary' : 'text-white';
+                        
+                        let badgeClass = "";
+                        if (tx.status === "Completed") badgeClass = "text-primary border-primary/40 bg-primary/10";
+                        else if (tx.status === "Pending") badgeClass = "text-secondary border-secondary/40 bg-secondary/10";
+                        else badgeClass = "text-red-400 border-red-400/40 bg-red-400/10";
+                        
+                        list.insertAdjacentHTML('beforeend', `
+                            <div class="bg-surface-container-low p-4 rounded-3xl flex justify-between items-center border border-white/5 shadow-sm">
+                                <div>
+                                    <p class="font-headline font-bold text-[13px] text-white tracking-wider uppercase">${tx.title}</p>
+                                    <span class="inline-block mt-2 px-3 py-0.5 rounded-full border ${badgeClass} text-[9px] font-bold uppercase tracking-widest">
+                                        ${tx.status || 'Verified'}
+                                    </span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-headline font-black text-xl ${gradientText}">
+                                        ${sign}${tx.amount}
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                    });
+                } else { 
+                    list.innerHTML = `
+                        <div class="bg-surface-container-low p-8 rounded-3xl text-center border border-white/5">
+                            <span class="material-symbols-outlined text-4xl text-on-surface-variant opacity-50 mb-3">auto_awesome</span>
+                            <p class="text-[11px] text-on-surface-variant uppercase tracking-widest font-bold">No logs found in this sector.</p>
+                        </div>
+                    `; 
+                }
+            })
+            .catch((err) => { 
+                console.error("API Fetch Error:", err);
+                document.getElementById('transaction-list').innerHTML = `
+                    <div class="bg-surface-container-low p-5 rounded-3xl text-center border border-red-500/30">
+                        <p class="text-red-400 text-[11px] font-bold uppercase tracking-widest">Error synchronizing with mainframe.</p>
+                    </div>
+                `; 
+            });
+            
+        });
+    </script>
+</body>
+</html>
